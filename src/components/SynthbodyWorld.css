@@ -1,0 +1,75 @@
+.synthbody-world { padding: 15px var(--hi-gutter) 110px; background: #000; }
+.synthbody-world-open { display: block; border: 0; padding: 0; background: none; width: 100%; cursor: zoom-in; }
+.synthbody-world img { display: block; width: 100%; height: auto; }
+.synthbody-world-lightbox { position: fixed; inset: 0; width: 100%; max-width: none; height: 100dvh; max-height: none; padding: 0; margin: 0; border: 0; background: transparent; overflow: hidden; }
+.synthbody-world-lightbox::backdrop { background: #000b; backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); animation: world-backdrop-enter 700ms ease both; }
+.synthbody-world-viewport { position: absolute; inset: 80px 0 24px; padding: 24px 3vw; overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: #666 #0004; cursor: zoom-out; }
+.synthbody-world-lightbox-content { position: relative; width: 94vw; margin: 0 auto; cursor: default; transform-origin: center center; }
+.synthbody-world-lightbox-content img { width: 100%; height: auto; }
+.synthbody-world-close { position: absolute; z-index: 2; top: max(36px, env(safe-area-inset-top)); right: 4vw; display: flex; align-items: center; gap: 12px; border: 0; padding: 10px 0; background: none; color: #a6a6a6; font: 400 9px/1.7 var(--mono); letter-spacing: .06em; cursor: pointer; }
+.synthbody-world-close span { font: inherit; }
+.synthbody-world-close:hover { color: #fff; }
+@keyframes world-backdrop-enter { from { background: #0000; backdrop-filter: blur(0); -webkit-backdrop-filter: blur(0); } to { background: #000b; backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); } }
+@media(max-width:700px) {
+  .synthbody-world { padding-bottom: 75px; }
+  .synthbody-world-lightbox-content { width: 94vw; }
+  .synthbody-world-viewport { display: flex; align-items: center; }
+  .synthbody-world-lightbox-content { flex-shrink: 0; }
+}
+@media(prefers-reduced-motion:reduce) { .synthbody-world-lightbox::backdrop { animation: none; } }
+
+.synthbody-world-lightbox:focus,
+.synthbody-world-close:focus { outline: none; }
+.synthbody-world-close:focus-visible { text-decoration: underline; text-underline-offset: 4px; }
+
+.synthbody-world-lightbox-content--video { width: min(94vw, 900px); }
+.synthbody-world-lightbox-content--video video { display: block; width: 100%; height: auto; aspect-ratio: 756 / 491; object-fit: contain; background: #000; }
+
+.synthbody-world-lightbox.is-returning::backdrop { animation: world-backdrop-exit 900ms cubic-bezier(.4,0,.4,1) forwards; }
+@keyframes world-backdrop-exit {
+  from { background: #000b; backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
+  to { background: transparent; backdrop-filter: blur(0); -webkit-backdrop-filter: blur(0); }
+}
+@media(prefers-reduced-motion:reduce) { .synthbody-world-lightbox.is-returning::backdrop { animation: none; } }
+
+.synthbody-world > .synthbody-world-open { width: 88%; margin-inline: auto; }
+@media(max-width:700px) { .synthbody-world > .synthbody-world-open { width: 100%; } }
+
+.synthbody-world > h2 {
+  font: 500 clamp(20px, 2vw, 28px)/1.15 'Helvetica Neue', Arial, sans-serif;
+  letter-spacing: -.045em;
+  color: #e6e6e3;
+  margin: 0 0 36px;
+}
+
+.synthbody-world > .synthbody-world-open:focus { outline: none; }
+.synthbody-world > .synthbody-world-open:focus-visible { filter: brightness(1.04); }
+
+/* Centre enlarged gameplay in the viewport on both axes. */
+.synthbody-world-lightbox--video .synthbody-world-viewport {
+  inset: 80px 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 3vw;
+}
+.synthbody-world-lightbox--video .synthbody-world-lightbox-content {
+  width: min(94vw, 900px, calc((100dvh - 160px) * 756 / 491));
+  flex-shrink: 0;
+}
+
+/* Shared media zoom: never draw a focus box around the artwork or dialog. */
+button.synthbody-world-open.synthbody-world-open:focus,
+button.synthbody-world-open.synthbody-world-open:focus-visible,
+.synthbody-world-lightbox:focus,
+.synthbody-world-lightbox:focus-visible,
+.synthbody-world-viewport:focus,
+.synthbody-world-viewport:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+button.synthbody-world-open.synthbody-world-open:focus-visible { filter: brightness(1.08); }
+.synthbody-world-lightbox:has(.synthbody-world-viewport:focus-visible) .synthbody-world-close {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}

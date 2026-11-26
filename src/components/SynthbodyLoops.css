@@ -1,0 +1,265 @@
+.synthbody-loops { padding: 0 var(--hi-gutter) 95px; background: #000; }
+.synthbody-loops h2 { font: 500 clamp(20px,2vw,28px)/1.15 'Helvetica Neue',Arial,sans-serif; letter-spacing: -.045em; color: #e6e6e3; margin-bottom: 36px; }
+.synthbody-loops-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(160px, 1fr));
+  gap: 10px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #555 #000;
+  padding-bottom: 10px;
+}
+.synthbody-loops-grid video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 756/491;
+  object-fit: contain;
+  background: #000;
+}
+@media(max-width:650px) {
+  .synthbody-loops { padding-bottom: 65px; }
+  .synthbody-loops-grid { grid-template-columns: repeat(3, 70vw); gap: 10px; }
+}
+
+/* Keep the existing grid dimensions as the exact end state. */
+.synthbody-loops-grid { position: relative; }
+.synthbody-loops-grid:focus-visible { outline: 1px solid #aaa; outline-offset: 5px; }
+
+.synthbody-loop { min-width: 0; align-self: start; }
+
+.synthbody-loop:focus { outline: none; }
+.synthbody-loop:focus-visible { filter: brightness(1.2); }
+
+.synthbody-strip { margin-top: 30px; }
+.synthbody-strip video { display: block; width: 100%; height: auto; aspect-ratio: 84 / 17; object-fit: contain; }
+
+.synthbody-strip + dialog + .synthbody-strip { margin-top: 60px; }
+
+
+
+.synthbody-loops .synthbody-strip { width: 100vw; margin-left: calc(50% - 50vw); margin-right: calc(50% - 50vw); }
+
+/* A quiet pool of light beneath each strip, without altering the footage. */
+.synthbody-loops .synthbody-strip {
+  position: relative;
+  isolation: isolate;
+}
+.synthbody-strip::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  left: 8%;
+  right: 8%;
+  bottom: -15px;
+  height: 32px;
+  pointer-events: none;
+  background: radial-gradient(ellipse, rgba(185, 198, 207, .16) 0%, rgba(150, 167, 180, .055) 45%, transparent 75%);
+  filter: blur(12px);
+}
+
+.synthbody-loops-stage > .synthbody-loops-grid { margin-top: 60px; }
+
+/* White trailer scene makes the rising black introduction visible. */
+.synthbody-page .hi-trailer-stage { background: #fff; }
+.synthbody-page .hi-trailer h2,
+.synthbody-page .hi-trailer .hi-vimeo-link { color: #080808; }
+.synthbody-page .hi-trailer .hi-vimeo-link:hover { color: #555; }
+
+.synthbody-page .hi-top,
+.synthbody-page .hi-opening { background: #fff; color: #080808; }
+.synthbody-page .hi-top,
+.synthbody-page .hi-top a,
+.synthbody-page .hi-opening h1,
+.synthbody-page .hi-project-formats { color: #080808; }
+.synthbody-page .hi-top a:hover { color: #555; }
+
+/* Bring the complete trailer into the opening viewport. */
+.synthbody-page .hi-top { padding-block: 12px; }
+.synthbody-page .hi-opening { padding-top: 4px; padding-bottom: 12px; }
+.synthbody-page .hi-opening h1 { margin: 0 0 8px; }
+.synthbody-page .hi-project-formats { margin-top: 0; }
+.synthbody-page .hi-trailer-stage { padding-top: 0; padding-bottom: 30px; }
+.synthbody-page .hi-trailer { width: min(64%, 1100px, calc((100svh - 420px) * 37 / 24)); margin-top: 0; }
+.synthbody-page .hi-trailer h2 { margin-bottom: 16px; }
+@media(max-width:800px) {
+  .synthbody-page .hi-trailer { width: 88%; }
+  .synthbody-page .hi-trailer-stage { padding-top: clamp(16px, calc(50svh - 310px), 140px); }
+}
+@media(max-height:600px) and (min-width:801px) {
+  .synthbody-page .hi-trailer { width: min(64%, 650px); }
+}
+
+.synthbody-page .hi-top,
+.synthbody-page .hi-opening,
+.synthbody-page .hi-trailer-stage { background: #242424; }
+.synthbody-page .hi-top,
+.synthbody-page .hi-top a,
+.synthbody-page .hi-opening h1,
+.synthbody-page .hi-project-formats,
+.synthbody-page .hi-trailer h2,
+.synthbody-page .hi-trailer .hi-vimeo-link { color: #e6e6e3; }
+.synthbody-page .hi-top a:hover,
+.synthbody-page .hi-trailer .hi-vimeo-link:hover { color: #fff; }
+
+/* Black opening, with a restrained edge separating the overlapping scenes. */
+.synthbody-page .hi-top,
+.synthbody-page .hi-opening,
+.synthbody-page .hi-trailer-stage { background: #000; }
+.synthbody-page .hi-narrative-foreground {
+  box-shadow: none;
+}
+
+/* One moving panorama, viewed through a single scene-sized window. */
+.synthbody-camera { position: relative; }
+.synthbody-camera--scroll { height: var(--camera-height); }
+.synthbody-camera-stage { padding-block: 65px; }
+.synthbody-camera--scroll .synthbody-camera-stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-block: 35px;
+}
+.synthbody-camera-composition { width: min(100%, 1100px, calc((100svh - 180px) * 28 / 17)); margin-inline: auto; }
+.synthbody-camera-composition h2 { margin-bottom: 24px; }
+.synthbody-camera-window { width: 100%; aspect-ratio: 28 / 17; overflow-x: auto; overflow-y: hidden; position: relative; scrollbar-width: thin; scrollbar-color: #555 #000; box-shadow: 0 18px 40px #b9c6cf0e; }
+.synthbody-camera--scroll .synthbody-camera-window { overflow: hidden; }
+.synthbody-camera-window:focus-visible { outline: 1px solid #777; outline-offset: 5px; }
+.synthbody-camera-track { display: flex; width: 1200%; align-items: flex-start; will-change: transform; }
+.synthbody-loops .synthbody-camera-track > .synthbody-strip { width: calc(100% / 3); flex: 0 0 calc(100% / 3); margin: 0; }
+.synthbody-camera-track > .synthbody-strip::after { display: none; }
+.synthbody-camera-track video { display: block; width: 100%; height: auto; }
+.synthbody-camera-navigation { display: flex; align-items: center; justify-content: space-between; margin-top: 18px; color: #999; font: 400 9px/1.5 var(--mono); }
+.synthbody-camera-navigation > div { display: flex; gap: 24px; }
+.synthbody-camera-navigation button { background: none; border: 0; padding: 6px; font: 400 20px/1 Arial,sans-serif; color: #ddd; cursor: pointer; }
+.synthbody-camera-navigation button:disabled { opacity: .25; cursor: default; }
+.synthbody-loops > .synthbody-loops-grid { margin-top: 90px; }
+@media(max-width:650px) {
+  .synthbody-camera-composition { width: 100%; }
+  .synthbody-camera-stage { padding-block: 45px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .synthbody-camera--scroll { height: auto; }
+  .synthbody-camera--scroll .synthbody-camera-stage { position: static; height: auto; }
+  .synthbody-camera-track { transform: none !important; will-change: auto; }
+  .synthbody-camera-window { overflow-x: auto !important; }
+}
+
+/* Centre the image itself; keep its heading and controls outside that centre. */
+.synthbody-camera-composition {
+  position: relative;
+  width: min(80%, 800px, calc((100svh - 200px) * 28 / 17));
+}
+.synthbody-camera-composition h2 {
+  position: absolute;
+  bottom: calc(100% + 24px);
+  left: 0;
+  margin: 0;
+}
+.synthbody-camera-navigation {
+  position: absolute;
+  top: calc(100% + 18px);
+  left: 0;
+  right: 0;
+  margin: 0;
+}
+@media(max-width:650px) {
+  .synthbody-camera-composition { width: 90%; }
+}
+
+.synthbody-loops .synthbody-camera-track > .synthbody-camera-scene { width: calc(100% / 12); flex: 0 0 calc(100% / 12); margin: 0; }
+.synthbody-camera-scene video { display: block; width: 100%; height: auto; aspect-ratio: 28 / 17; object-fit: contain; }
+
+.synthbody-page .hi-trailer { transform: translateY(40px); }
+
+.synthbody-player-description {
+  width: 100%;
+  max-width: none;
+  margin: 24px 0 0;
+  text-align: left;
+  text-transform: uppercase;
+  font: 400 9px/1.7 var(--mono);
+  letter-spacing: .06em;
+  color: #a6a6a6;
+}
+
+.synthbody-loops-grid { gap: 24px; padding-bottom: 24px; }
+.synthbody-loops-grid > .synthbody-loop {
+  box-shadow: none;
+}
+@media(max-width:650px) { .synthbody-loops-grid { gap: 20px; } }
+
+/* Two synchronized windows: the first and second halves of the panorama. */
+.synthbody-camera-composition { width: min(100%, 1400px, calc((100svh - 200px) * 56 / 17)); }
+.synthbody-camera-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.synthbody-camera-window { min-width: 0; }
+.synthbody-camera-track { width: 600%; }
+.synthbody-loops .synthbody-camera-track > .synthbody-camera-scene { width: calc(100% / 6); flex: 0 0 calc(100% / 6); }
+@media(max-width:650px) { .synthbody-camera-pair { gap: 12px; } }
+
+.synthbody-camera-composition { transform: translateY(-60px); }
+
+.synthbody-camera-navigation { justify-content: flex-end; }
+
+.synthbody-loops > .synthbody-loops-grid {
+  width: min(100%, 720px);
+  margin-inline: auto;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 40px;
+  overflow: visible;
+}
+
+.synthbody-loops > .synthbody-world { padding-inline: 0; }
+
+/* Tighten the vertical sequence around the scene viewer. */
+.synthbody-page .project-introduction { padding-bottom: 45px; }
+.synthbody-camera-composition { transform: translateY(-100px); }
+.synthbody-loops > .synthbody-world { margin-top: 0; padding-bottom: 45px; position: relative; }
+.synthbody-loops > .synthbody-loops-grid { margin-top: 40px; gap: 32px; }
+
+/* Keep the camera start aligned to the statement without moving layout in JS. */
+.synthbody-page .project-introduction { padding-bottom: 0; }
+.synthbody-page .project-introduction-copy p:last-child { margin-bottom: 0; }
+
+/* Match Hidden Infrastructure's opening spacing and trailer dimensions. */
+.synthbody-page .hi-top { padding-block: 35px; }
+.synthbody-page .hi-opening { padding-top: 95px; padding-bottom: 55px; }
+.synthbody-page .hi-opening h1 { margin: 35px 0; }
+.synthbody-page .hi-project-formats { margin-top: -16px; }
+.synthbody-page .hi-trailer-stage { padding-top: 35px; padding-bottom: 60px; }
+.synthbody-page .hi-trailer { width: min(64%, 1100px); margin-top: 24px; transform: none; }
+.synthbody-page .hi-trailer h2 { margin-bottom: 24px; }
+/* Reserve room for the trailer's overlap, without adding a pause before scenes. */
+.synthbody-page > .synthbody-loops { position: relative; z-index: 1; margin-top: calc(-1 * var(--project-overlap-tail, 0px)); }
+@media(max-width:800px) {
+  .synthbody-page .hi-opening { padding-top: 60px; }
+  .synthbody-page .hi-trailer { width: 88%; }
+}
+@media(max-width:480px) {
+  .synthbody-page .hi-opening { padding-top: 45px; padding-bottom: 40px; }
+}
+
+@media(max-width:430px) { .synthbody-page .hi-project-formats { min-height: 30.6px; } }
+
+/* Centre the actual scene windows, with their controls positioned below. */
+.synthbody-camera-composition { transform: none; }
+.synthbody-loops > .pale-still-sequence { margin-top: 40px; }
+.synthbody-loops .pale-still-actor video { display: block; width: 100%; height: auto; aspect-ratio: 756 / 491; object-fit: contain; }
+
+/* A silent opening study, followed by a gently settling panorama. */
+.synthbody-introduction-loop {
+  width: min(100%, 1000px);
+  margin: 70px auto 100px;
+}
+.synthbody-introduction-loop video { display: block; width: 100%; height: auto; }
+.synthbody-camera-composition {
+  transform: translate3d(0, var(--camera-arrival-offset, 0px), 0);
+}
+@media (max-width: 650px) {
+  .synthbody-introduction-loop { margin-top: 45px; margin-bottom: 65px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .synthbody-camera-composition { transform: none; }
+}

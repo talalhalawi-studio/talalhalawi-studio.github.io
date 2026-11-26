@@ -1,0 +1,26 @@
+.pale-still-sequence { position: relative; margin-top: 110px; background: #000; }
+.pale-still-wheel-frame { position: relative; background: #000; }
+.pale-still-topics { display: none; }
+.pale-still-wheel-field { display: grid; gap: 32px; width: min(100%, 720px); margin-left: auto; }
+.pale-still-actor { margin: 0; min-width: 0; }
+.pale-still-actor[data-copy="true"] { display: none; }
+.pale-still-actor img { display: block; width: 100%; height: auto; }
+.pale-still-actor figcaption { font: 400 10px/1.4 'Helvetica Neue', Arial, sans-serif; color: #ccc; margin-top: 14px; }
+.pale-still-sequence--animated .pale-still-wheel-frame { position: sticky; top: 0; height: 100svh; overflow: clip; }
+.pale-still-sequence--animated .pale-still-wheel-field { position: absolute; inset: 0 0 0 27%; width: auto; margin: 0; display: block; perspective: 1200px; mask-image: linear-gradient(transparent, #000 24%, #000 76%, transparent); }
+.pale-still-sequence--animated .pale-still-actor { display: block; position: absolute; left: 50%; top: 50%; width: min(100%, 720px); will-change: transform, opacity; backface-visibility: hidden; }
+.pale-still-sequence--animated .pale-still-actor figcaption { display: none; }
+.pale-still-sequence--animated .pale-still-topics { display: block; position: absolute; left: 0; top: 50%; width: 23%; height: 180px; transform: translateY(-50%); overflow: clip; mask-image: linear-gradient(transparent, #000 15%, #000 85%, transparent); }
+.pale-still-topic { position: absolute; left: 0; top: 50%; width: 100%; border: 0; background: none; color: #fff; text-align: left; padding: 0; font: 400 10px/1.4 'Helvetica Neue', Arial, sans-serif; cursor: pointer; will-change: transform, opacity; }
+.pale-still-topic:focus-visible { outline: none; text-decoration: underline; text-underline-offset: 4px; }
+.pale-still-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+@media(max-width:600px) {
+  .pale-still-sequence { margin-top: 75px; }
+  .pale-still-sequence--animated .pale-still-wheel-field { left: 28%; }
+  .pale-still-sequence--animated .pale-still-topics { width: 23%; height: 240px; }
+  .pale-still-topic { font-size: 9px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .pale-still-sequence { height: auto !important; }
+  .pale-still-sequence--animated .pale-still-wheel-frame { position: relative; height: auto; overflow: visible; }
+}

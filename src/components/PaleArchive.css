@@ -1,0 +1,203 @@
+.pale-archive { padding: 35px var(--hi-gutter, 6vw) 100px; background: #000; color: #e6e6e3; }
+.pale-archive h2 { font: 500 clamp(20px, 2vw, 28px)/1.15 'Helvetica Neue', Arial, sans-serif; letter-spacing: -.045em; margin: 0 0 38px; }
+.pale-world { width: min(100%, 720px); margin: 110px auto 0; }
+.pale-world-composition { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; padding-bottom: 24px; }
+.pale-world-still { margin: 0; min-width: 0; }
+.pale-world-still img { display: block; width: 100%; height: auto; }
+.pale-still-open:focus { outline: none; }
+.pale-still-open:focus-visible { outline: none; filter: brightness(1.04); }
+.pale-parallel { margin-top: 0; }
+.pale-archive-heading { display: flex; align-items: start; justify-content: space-between; gap: 32px; margin-bottom: 54px; }
+.pale-archive-heading h2 { margin-bottom: 18px; }
+.pale-archive-heading p, .pale-archive-heading button, .pale-interaction-pair figcaption { font: 400 9px/1.7 var(--mono); letter-spacing: .06em; color: #a6a6a6; }
+.pale-archive-heading button { border: 0; padding: 5px 0; background: transparent; cursor: pointer; white-space: nowrap; }
+.pale-archive-heading button:hover { color: #fff; }
+.pale-archive-heading button:focus-visible { outline: none; text-decoration: underline; text-underline-offset: 4px; }
+.pale-sequences { display: grid; gap: clamp(28px, 3.5vw, 50px); }
+.pale-interaction-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; gap: clamp(32px, 2.6vw, 48px); }
+.pale-interaction-pair figure { min-width: 0; margin: 0; }
+.pale-interaction-pair video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: contain; background: #000; }
+.pale-interaction-pair figcaption { margin-top: 16px; }
+.pale-sequences > .pale-interaction-pair { width: 100%; margin-inline: 0; }
+.pale-installation-documentation { margin-top: clamp(90px, 12vw, 180px); }
+.pale-interaction-pair--single { display: block; width: min(100%, 1100px); margin-inline: auto; }
+.pale-page:not(.synthbody-page) .pale-documentation { min-height: 0; padding-top: 0; }
+@media(max-width:900px) {
+  .pale-archive-heading { gap: 20px; }
+}
+@media(max-width:600px) {
+  .pale-archive { padding-top: 20px; padding-bottom: 60px; }
+  .pale-archive h2 { margin-bottom: 28px; }
+  .pale-parallel { margin-top: 0; }
+  .pale-archive-heading { flex-direction: column; gap: 18px; margin-bottom: 35px; }
+  .pale-archive-heading h2 { margin-bottom: 14px; max-width: 22ch; }
+  .pale-interaction-pair, .pale-sequences > .pale-interaction-pair:nth-child(n) { width: 100%; grid-template-columns: 1fr; gap: 24px; }
+  .pale-pair-system { width: 100%; }
+  .pale-interaction-pair figcaption { margin-top: 10px; }
+  .pale-sequences { gap: 28px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .pale-archive--enhanced [data-pale-reveal] { opacity: 1; transform: none; transition: none; }
+}
+
+
+
+/* Enlarge the data views slightly around their existing centres. */
+@media(min-width:601px) {
+  .pale-interaction-pair .pale-pair-system {
+    width: 110%;
+    margin-left: -5%;
+  }
+}
+
+/* Match the restrained enlargement of Synthbody's gameplay loops. */
+.pale-still-lightbox .synthbody-world-viewport {
+  inset: 80px 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 3vw;
+}
+.pale-still-lightbox .synthbody-world-lightbox-content {
+  width: min(94vw, 900px, calc((100dvh - 160px) * 16 / 9));
+  flex-shrink: 0;
+}
+.pale-still-lightbox .synthbody-world-lightbox-content img { display: block; }
+
+.pale-title-loop { width: min(100%, 1000px); margin: 0 auto 140px; }
+.pale-title-loop video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: contain; }
+@media(max-width:600px) { .pale-title-loop { margin-bottom: 90px; } }
+
+.pale-title-lightbox .synthbody-world-lightbox-content {
+  width: min(94vw, 1200px, calc((100dvh - 160px) * 16 / 9));
+}
+
+.pale-parallel-description { margin: 0 0 65px; }
+.pale-parallel-description .project-introduction-copy p { margin-bottom: 0; }
+@media(max-width:600px) {
+  .pale-parallel-description { margin-bottom: 45px; }
+  .pale-world { margin-top: 75px; }
+}
+
+.pale-installation-documentation { width: min(100%, 1000px); margin-inline: auto; }
+.pale-installation-loop video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: contain; }
+
+.pale-installation-lightbox .synthbody-world-lightbox-content {
+  width: min(94vw, 1200px, calc((100dvh - 160px) * 1280 / 480));
+}
+
+.pale-loop-preview { position: relative; display: block; width: 100%; overflow: hidden; }
+.pale-loop-preview > img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.pale-title-loop .pale-loop-preview > video,
+.pale-installation-loop .pale-loop-preview > video { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; object-fit: contain; }
+
+.pale-parallel-description .project-introduction-copy { width: min(100%, 780px); }
+.pale-parallel-description .project-introduction-copy p {
+  font: 400 14px/1.8 'Helvetica Neue', Arial, sans-serif;
+  letter-spacing: 0;
+  color: #a6a6a6;
+  text-transform: none;
+  text-align: left;
+  text-indent: 0;
+  margin: 0;
+}
+
+/* An editorial introduction to the paired systems; media remains unchanged. */
+.pale-parallel-editorial {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 430px);
+  column-gap: clamp(48px, 9vw, 160px);
+  align-items: start;
+  margin-bottom: clamp(60px, 7vw, 100px);
+  padding-right: 3%;
+}
+.pale-parallel-heading .pale-system-label {
+  display: block;
+  font: 400 9px/1.7 var(--mono);
+  letter-spacing: .06em;
+  color: #858585;
+  margin-bottom: 25px;
+}
+.pale-parallel-heading h2 { margin: 0; }
+.pale-parallel-copy { padding-top: 40px; }
+.pale-parallel-copy p {
+  font: 400 14px/1.8 'Helvetica Neue', Arial, sans-serif;
+  color: #b5b5b5;
+  letter-spacing: 0;
+  margin: 0 0 20px;
+}
+.pale-parallel-copy p:last-child { margin-bottom: 0; }
+.pale-parallel-connection { margin-top: 42px; }
+.pale-parallel-connection .pale-system-path {
+  font: 400 9px/1.8 var(--mono);
+  letter-spacing: .02em;
+  color: #e6e6e3;
+  margin-bottom: 16px;
+}
+.pale-parallel-connection > p:not(.pale-system-path) { color: #858585; font-size: 12px; }
+@media(max-width:800px) {
+  .pale-parallel-editorial { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); column-gap: 36px; padding-right: 0; }
+}
+@media(max-width:600px) {
+  .pale-parallel-editorial { grid-template-columns: 1fr; row-gap: 32px; margin-bottom: 50px; }
+  .pale-parallel-copy { padding-top: 0; width: 92%; margin-left: auto; }
+  .pale-parallel-heading .pale-system-label { margin-bottom: 18px; }
+  .pale-parallel-connection { margin-top: 32px; }
+  .pale-parallel-connection .pale-system-path { font-size: 8px; }
+}
+
+/* Both explanations share one typographic level beneath the section heading. */
+.pale-parallel-editorial { display: block; padding-right: 0; }
+.pale-parallel-copy {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: clamp(40px, 8vw, 130px);
+  align-items: start;
+  padding-top: 38px;
+}
+.pale-parallel-concept { max-width: 520px; }
+.pale-parallel-connection { margin-top: 0; max-width: 430px; }
+.pale-parallel-connection > p:not(.pale-system-path) {
+  font: 400 14px/1.8 'Helvetica Neue', Arial, sans-serif;
+  color: #b5b5b5;
+}
+@media(max-width:600px) {
+  .pale-parallel-copy { grid-template-columns: 1fr; gap: 30px; padding-top: 30px; width: 100%; margin-left: 0; }
+  .pale-parallel-connection { margin-top: 0; }
+}
+
+.pale-parallel-concept p,
+.pale-parallel-connection > p:not(.pale-system-path) {
+  text-align: justify;
+  text-align-last: justify;
+}
+
+/* Keep both paragraphs aligned, with the connection beneath its explanation. */
+.pale-parallel-connection .pale-system-path { margin: 20px 0 0; }
+
+.pale-parallel-connection .pale-system-path {
+  font: 500 clamp(20px, 2vw, 28px)/1.15 'Helvetica Neue', Arial, sans-serif;
+  letter-spacing: -.045em;
+  color: #e6e6e3;
+  text-align: left;
+  text-align-last: left;
+  margin-top: 25px;
+}
+
+/* Centre the complete text composition with equal outer margins. */
+.pale-parallel-editorial { width: min(100%, 1100px); margin-inline: auto; }
+.pale-parallel-heading { text-align: center; }
+.pale-parallel-copy { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.pale-parallel-concept,
+.pale-parallel-connection { max-width: none; width: 100%; }
+@media(max-width:600px) {
+  .pale-parallel-copy { grid-template-columns: 1fr; }
+}
+
+/* Keep the section labels at their original left edge; centre only the copy. */
+.pale-parallel-editorial { width: 100%; }
+.pale-parallel-heading { text-align: left; }
+.pale-parallel-copy { width: min(100%, 1100px); margin-inline: auto; }
+
+/* Align the main heading to the centred copy while retaining the index label. */
+.pale-parallel-heading h2 { width: min(100%, 1100px); margin-inline: auto; }

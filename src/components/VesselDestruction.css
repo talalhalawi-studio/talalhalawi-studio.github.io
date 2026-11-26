@@ -1,0 +1,13 @@
+.vessel-destruction { position: relative; margin-bottom: 100px; background: #000; }
+.vessel-destruction-stage { display: flex; justify-content: center; align-items: center; padding-block: 35px; }
+.vessel-destruction--scroll .vessel-destruction-stage { position: sticky; top: 0; height: 100svh; }
+.vessel-destruction-artwork { position: relative; width: min(100%, 1200px, calc((100svh - 120px) * 16 / 9)); aspect-ratio: 16 / 9; }
+.vessel-destruction-artwork img { display: block; width: 100%; height: auto; }
+.vessel-destruction-artwork canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; pointer-events: none; }
+.vessel-destruction-artwork:focus-visible { outline: none; filter: brightness(1.05); }
+@media(max-width:600px) { .vessel-destruction { margin-bottom: 60px; } }
+@media(prefers-reduced-motion:reduce) {
+  .vessel-destruction { height: auto !important; }
+  .vessel-destruction--scroll .vessel-destruction-stage { position: relative; height: auto; }
+  .vessel-destruction-artwork canvas { display: none; }
+}

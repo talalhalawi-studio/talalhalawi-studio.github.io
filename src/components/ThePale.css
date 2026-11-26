@@ -1,0 +1,14 @@
+.pale-documentation { background: #000; padding: 110px var(--hi-gutter) 90px; min-height: 100svh; }
+.pale-documentation h2 { font: 500 clamp(20px,2vw,28px)/1.15 'Helvetica Neue',Arial,sans-serif; letter-spacing: -.045em; margin-bottom: 32px; color: #e6e6e3; }
+.pale-documentation p { font: 400 16px/1.8 'Helvetica Neue',Arial,sans-serif; max-width: 680px; color: #b5b5b5; }
+.pale-documentation .pale-description { font-size: clamp(18px,2vw,26px); }
+.pale-tools { margin-top: 30px; }
+.pale-text-section { margin-top: 65px; }
+.pale-text-section h3 { font: 400 10px/1.6 var(--mono); color: #ddd; margin-bottom: 18px; }
+.pale-next { display: inline-block; margin-top: 85px; padding-block: 14px; }
+@media(max-width:800px) { .pale-documentation { padding-top: 80px; } }
+
+/* Introduction now leads the overlapping foreground. */
+.pale-documentation { padding-top: 0; }
+
+.pale-documentation--synth { min-height: 0; }

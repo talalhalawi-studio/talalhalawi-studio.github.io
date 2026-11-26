@@ -1,0 +1,44 @@
+.buddha-trailer-placeholder { position: absolute; inset: 0; display: grid; place-items: center; background: #111; }
+.buddha-trailer-placeholder span { font: 400 10px/1.6 var(--mono); color: #858585; letter-spacing: .06em; }
+.buddha-archive { padding: 0 var(--hi-gutter, 6vw) 100px; background: #000; }
+.buddha-archive .pale-still-sequence { margin-top: 0; }
+.buddha-archive .pale-still-open:focus { outline: none; }
+.buddha-archive .pale-still-open:focus-visible { outline: none; filter: brightness(1.1); }
+
+.buddha-archive { padding-top: 35px; }
+.buddha-archive .vessel-study-loop { margin: 0; }
+.buddha-archive .vessel-study-loop .pale-loop-preview > video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+@media(max-width:600px) { .buddha-archive { padding-top: 20px; } }
+
+.vessel-transformation { margin-bottom: 75px; }
+.vessel-transformation h2 { margin: 0 0 38px; color: #e6e6e3; font: 500 clamp(20px, 2vw, 28px)/1.15 'Helvetica Neue', Arial, sans-serif; letter-spacing: -.045em; }
+.vessel-transformation-sequence { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 2vw, 30px); }
+.vessel-transformation-sequence figure { margin: 0; min-width: 0; }
+.vessel-transformation-sequence figcaption { margin-top: 16px; color: #858585; font: 400 9px/1.7 var(--mono); letter-spacing: .04em; }
+@media(max-width:600px) {
+  .vessel-transformation-sequence { grid-template-columns: 1fr; gap: 32px; }
+  .vessel-transformation { margin-bottom: 45px; }
+  .vessel-transformation h2 { margin-bottom: 28px; }
+}
+
+/* More breathing room between the title, transformation studies and scroll sequence. */
+.buddha-archive .pale-title-loop { margin-bottom: 210px; }
+.vessel-transformation { margin-bottom: 150px; }
+@media(max-width:600px) {
+  .buddha-archive .pale-title-loop { margin-bottom: 140px; }
+  .vessel-transformation { margin-bottom: 95px; }
+}
+
+.vessel-transformation .pale-loop-static { pointer-events: none; }
+.vessel-transformation video { pointer-events: none; }
+
+/* Native video decoding preserves the source frames without animated-image caches. */
+.buddha-archive .vessel-loop-video { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: contain; }
+.buddha-archive .vessel-loop-video::-webkit-media-controls,
+.buddha-archive .vessel-loop-video::-webkit-media-controls-enclosure,
+.buddha-archive .vessel-loop-video::-webkit-media-controls-start-playback-button,
+.vessel-loop-dialog video::-webkit-media-controls,
+.vessel-loop-dialog video::-webkit-media-controls-start-playback-button { display: none !important; -webkit-appearance: none; }
+.buddha-archive .pale-still-actor,
+.buddha-archive .pale-still-topic { will-change: auto; }
+.buddha-archive .pale-still-actor[data-visual-active="true"] { will-change: transform, opacity; }
