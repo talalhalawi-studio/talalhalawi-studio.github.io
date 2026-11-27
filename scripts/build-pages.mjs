@@ -1,11 +1,18 @@
 import { build } from 'vite'
-import { copyFile, mkdir, writeFile } from 'node:fs/promises'
+import { copyFile, mkdir, readFile, writeFile } from 'node:fs/promises'
+import { createHash } from 'node:crypto'
 import path from 'node:path'
 import { pagesAssets } from './pages-assets.mjs'
 const { files, size } = await pagesAssets()
-await build({ publicDir: false, build: { outDir: 'dist-pages', emptyOutDir: true } })
+// New pathname when cover content changes avoids stale CDN 404s after domain changes.
+const covers = new Set(files.filter(file => /\/cover[^/]*\.mp4$/.test(file) || file === 'media/home/opening-high-quality.mp4'))
+const hash = createHash('sha256')
+for (const file of [...covers].sort()) hash.update(await readFile(path.join('public', file)))
+const version = hash.digest('hex').slice(0, 12)
+await build({ publicDir: false, define: { 'import.meta.env.VITE_COVER_VERSION': JSON.stringify(version) }, build: { outDir: 'dist-pages', emptyOutDir: true } })
 for (const file of [...files, 'live-preview.js']) {
-  const output = path.join('dist-pages', file)
+  const publishedFile = covers.has(file) ? file.replace(/\.mp4$/, `.${version}.mp4`) : file
+  const output = path.join('dist-pages', publishedFile)
   await mkdir(path.dirname(output), { recursive: true })
   await copyFile(path.join('public', file), output)
 }

@@ -66,8 +66,11 @@ export function CoverVideo({ src, poster, className = '', playbackControl = fals
     }
   }, [src, playbackControl])
   const base = window.portfolioAssetBase || ''
+  const publishedSrc = import.meta.env.VITE_COVER_VERSION
+    ? src.replace(/\.mp4$/, `.${import.meta.env.VITE_COVER_VERSION}.mp4`)
+    : src
   return <>
-    <video ref={ref} className={className} src={`${base}${src}`} poster={`${base}${poster}`} autoPlay={!window.matchMedia('(prefers-reduced-motion: reduce)').matches} muted loop playsInline preload={playbackControl ? 'auto' : 'metadata'} aria-hidden="true" />
+    <video ref={ref} className={className} src={`${base}${publishedSrc}`} poster={`${base}${poster}`} autoPlay={!window.matchMedia('(prefers-reduced-motion: reduce)').matches} muted loop playsInline preload={playbackControl ? 'auto' : 'metadata'} aria-hidden="true" />
     {playbackControl && needsPlay && <button className="hero-play-background" onClick={() => {
       manualPlayback.current = true
       ref.current.muted = true
