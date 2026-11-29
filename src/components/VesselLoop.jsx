@@ -3,7 +3,7 @@ import MediaZoom from './MediaZoom'
 
 const asset = path => `${window.portfolioAssetBase || ''}${path}`
 
-export default function VesselLoop({ media, paused, playbackActive = true, prepare = true, description, className = 'pale-title-loop', zoomable = true, dialogClassName = 'pale-still-lightbox pale-title-lightbox' }) {
+export default function VesselLoop({ media, paused, playbackActive = true, prepare = true, description, className = 'pale-title-loop', zoomable = true, openDuration, dialogClassName = 'pale-still-lightbox pale-title-lightbox' }) {
   const root = useRef(null)
   const video = useRef(null)
   const options = useRef({ paused, playbackActive, prepare })
@@ -99,6 +99,6 @@ export default function VesselLoop({ media, paused, playbackActive = true, prepa
     <video ref={video} className="vessel-loop-video" style={{ opacity: hasFrame && !paused ? 1 : 0 }} poster={asset(media.poster)} muted loop playsInline controls={false} disablePictureInPicture disableRemotePlayback controlsList="nodownload nofullscreen noremoteplayback" preload="none" width="1920" height="1080" aria-label={description} onPlaying={() => setHasFrame(true)} />
   </span>
   return <div ref={root} className={className}>
-    {zoomable ? <MediaZoom src={asset(media.src)} poster={asset(media.poster)} type="video" aspectRatio="16 / 9" description={description} className="pale-still-open" dialogClassName={`${dialogClassName} vessel-loop-dialog`}>{preview}</MediaZoom> : preview}
+    {zoomable ? <MediaZoom openDuration={openDuration} src={asset(media.src)} poster={asset(media.poster)} type="video" aspectRatio="16 / 9" description={description} className="pale-still-open" dialogClassName={`${dialogClassName} vessel-loop-dialog`}>{preview}</MediaZoom> : preview}
   </div>
 }

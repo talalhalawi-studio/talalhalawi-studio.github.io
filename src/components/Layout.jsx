@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { contact } from '../data/projects'
+import { DifferenceCursor } from './DifferenceCursor'
 
 const links = [
   { to: '/work', label: 'WORKS' },
@@ -49,5 +50,5 @@ export function Footer() {
 }
 
 export function Layout({ children }) {
-  return <><a className="skip-link" href="#main">Skip to content</a><Header /><main id="main">{children}</main><Footer /></>
+  return <><DifferenceCursor /><a className="skip-link" href="#main">Skip to content</a><Header /><main id="main">{children}</main><Footer /></>
 }

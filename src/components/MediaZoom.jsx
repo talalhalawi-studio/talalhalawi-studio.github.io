@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import './SynthbodyWorld.css'
 
-export default function MediaZoom({ src, description, type = 'image', poster, className = '', dialogClassName = '', aspectRatio, children }) {
+export default function MediaZoom({ src, description, type = 'image', poster, className = '', dialogClassName = '', aspectRatio, openDuration = 700, children }) {
   const [open, setOpen] = useState(false)
   const dialog = useRef(null)
   const trigger = useRef(null)
@@ -25,7 +25,7 @@ export default function MediaZoom({ src, description, type = 'image', poster, cl
       animations.current = [artwork.current.animate([
         { transform: `translate(${source.left + source.width / 2 - destination.left - destination.width / 2}px, ${source.top + source.height / 2 - destination.top - destination.height / 2}px) scale(${source.width / destination.width})`, opacity: .7 },
         { transform: 'none', opacity: 1 },
-      ], { duration: 700, easing: 'cubic-bezier(.22,1,.36,1)' })]
+      ], { duration: openDuration, easing: 'cubic-bezier(.22,1,.36,1)' })]
     }
     return () => {
       animations.current.forEach(animation => animation.cancel())

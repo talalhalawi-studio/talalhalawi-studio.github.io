@@ -23,7 +23,7 @@ function SculpturalTransformation({ paused }) {
   return <section className="vessel-transformation" aria-label="Sculptural transformation">
     <div className="vessel-transformation-sequence">
       {transformation.map(item => <figure key={item.src}>
-        <VesselLoop zoomable={false} media={item} paused={paused} description={`Vessel — ${item.label.slice(5).toLowerCase()}`} className="vessel-study-loop" />
+        <VesselLoop openDuration={1200} dialogClassName="pale-still-lightbox" media={item} paused={paused} description={`Vessel — ${item.label.slice(5).toLowerCase()}`} className="vessel-study-loop" />
         <figcaption>{item.label}</figcaption>
       </figure>)}
     </div>
