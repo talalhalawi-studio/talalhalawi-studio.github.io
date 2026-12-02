@@ -844,3 +844,7 @@ html.project-snap-enabled.project-snap-active { scroll-snap-type: y mandatory; }
   opacity: 0 !important;
   -webkit-appearance: none;
 }
+
+/* Keep primary navigation accessible throughout every scroll composition. */
+.site-header { position: sticky; top: 0; z-index: 100; }
+.site-header--home { position: fixed; top: 0; left: 0; width: 100%; }
