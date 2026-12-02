@@ -24,3 +24,6 @@
   .pale-still-sequence { height: auto !important; }
   .pale-still-sequence--animated .pale-still-wheel-frame { position: relative; height: auto; overflow: visible; }
 }
+
+/* Retire compositor hints for actors outside the existing visible composition. */
+.pale-still-sequence--animated .pale-still-actor[data-visual-active="false"] { will-change: auto; }

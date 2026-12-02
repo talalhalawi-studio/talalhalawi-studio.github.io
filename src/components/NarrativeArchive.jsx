@@ -1,3 +1,4 @@
+import useViewportVideo from '../hooks/useViewportVideo'
 import { useEffect, useRef, useState } from 'react'
 import { hiddenInfrastructureChapters as chapters } from '../data/hiddenInfrastructureChapters'
 import MediaZoom from './MediaZoom'
@@ -8,31 +9,9 @@ const asset = (path) => `${window.portfolioAssetBase || ''}${path}`
 
 function ChapterLoop({ chapter }) {
   const video = useRef(null)
-  useEffect(() => {
-    const element = video.current
-    const preference = matchMedia('(prefers-reduced-motion: reduce)')
-    let visible = false
-    const sync = () => {
-      if (visible && !preference.matches && !document.hidden) element.play().catch(() => {})
-      else element.pause()
-    }
-    const observer = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; sync() }, { threshold: .05 })
-    observer.observe(element)
-    element.addEventListener('loadeddata', sync)
-    element.addEventListener('canplay', sync)
-    preference.addEventListener('change', sync)
-    document.addEventListener('visibilitychange', sync)
-    return () => {
-      observer.disconnect()
-      element.pause()
-      element.removeEventListener('loadeddata', sync)
-      element.removeEventListener('canplay', sync)
-      preference.removeEventListener('change', sync)
-      document.removeEventListener('visibilitychange', sync)
-    }
-  }, [])
+  useViewportVideo(video, asset(chapter.media.src))
   return <MediaZoom src={asset(chapter.media.src)} poster={asset(chapter.media.poster)} type="video" description={`${chapter.title.toLowerCase()} environment animation`} className="hi-chapter-loop" dialogClassName="hi-render-lightbox">
-    <video ref={video} src={asset(chapter.media.src)} poster={asset(chapter.media.poster)} muted loop playsInline preload="metadata" aria-label={`${chapter.title.toLowerCase()} environment animation`} />
+    <video ref={video} poster={asset(chapter.media.poster)} muted loop playsInline preload="none" aria-label={`${chapter.title.toLowerCase()} environment animation`} />
   </MediaZoom>
 }
 

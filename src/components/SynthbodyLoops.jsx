@@ -1,47 +1,21 @@
+import useViewportVideo from '../hooks/useViewportVideo'
 import { useEffect, useRef, useState } from 'react'
 import './SynthbodyLoops.css'
 import MediaZoom from './MediaZoom'
 import PaleStillSequence from './PaleStillSequence'
 
-function Loop({ number }) {
+function Loop({ number, prepare = true }) {
   const video = useRef(null)
   const isScene = typeof number === 'string' && number.startsWith('scene-')
   const isStrip = typeof number === 'string' && number.startsWith('strip')
   const filename = number === 'introduction' ? 'introduction-loop' : number === 'modscrap' ? 'modscrap' : isScene ? `camera-${number}` : number === 'strip-3' ? 'gameplay-strip-3-four-blocks' : number === 'strip-2' ? 'gameplay-strip-2-four-blocks' : number === 'strip' ? 'gameplay-strip-four-blocks' : number === 3 ? 'loop-3-trimmed' : `loop-${number}`
   const aspectRatio = number === 'introduction' ? '756 / 491' : isScene ? '28 / 17' : isStrip ? '112 / 17' : undefined
   const base = `${window.portfolioAssetBase || ''}/media/synthbody/${filename}-web`
-  useEffect(() => {
-    const element = video.current
-    const preference = window.matchMedia('(prefers-reduced-motion: reduce)')
-    element.muted = true
-    element.defaultMuted = true
-    let visible = false
-    const sync = () => {
-      if (visible && !preference.matches && !document.hidden) element.play().catch(() => {})
-      else element.pause()
-    }
-    const observer = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting
-      sync()
-    }, { threshold: 0, rootMargin: '150px 0px' })
-    observer.observe(element)
-    element.addEventListener('loadeddata', sync)
-    element.addEventListener('canplay', sync)
-    preference.addEventListener('change', sync)
-    document.addEventListener('visibilitychange', sync)
-    return () => {
-      observer.disconnect()
-      element.pause()
-      element.removeEventListener('loadeddata', sync)
-      element.removeEventListener('canplay', sync)
-      preference.removeEventListener('change', sync)
-      document.removeEventListener('visibilitychange', sync)
-    }
-  }, [])
-  const preview = <video ref={video} style={aspectRatio ? { aspectRatio } : undefined} src={`${base}.mp4`} poster={`${base}.jpg`} muted loop playsInline preload="metadata" aria-label={`SYNTHBODY.EXE gameplay loop ${number}`} />
+  useViewportVideo(video, `${base}.mp4`, { prepare })
+  const preview = <video ref={video} style={aspectRatio ? { aspectRatio } : undefined} poster={`${base}.jpg`} muted loop playsInline preload="none" aria-label={`SYNTHBODY.EXE gameplay loop ${number}`} />
   if (isScene || isStrip) return <div className={`synthbody-loop${isScene ? ' synthbody-camera-scene' : ' synthbody-strip'}`}>{preview}</div>
   return (
-    <MediaZoom src={`${base}.mp4`} poster={`${base}.jpg`} type="video" description={`SYNTHBODY.EXE gameplay loop ${number}`} aspectRatio={aspectRatio} className="synthbody-loop">
+    <MediaZoom poster={`${base}.jpg`} type="video" description={`SYNTHBODY.EXE gameplay loop ${number}`} aspectRatio={aspectRatio} className="synthbody-loop">
       {preview}
     </MediaZoom>
   )
@@ -182,7 +156,7 @@ export default function SynthbodyLoops({ children }) {
       <div className="synthbody-introduction-loop"><Loop number="introduction" /></div>
       <StripJourney />
       {children}
-      <PaleStillSequence stills={[{ number: 3 }, { number: 4 }, { number: 'modscrap' }, { number: 5 }]} labels={['DREAMSTREAM', 'EMOTIONCHIP', 'MODSCRAP', 'NEUROMARKET']} renderMedia={(item) => <Loop number={item.number} />} description="SYNTHBODY.EXE gameplay animations" />
+      <PaleStillSequence stills={[{ number: 3 }, { number: 4 }, { number: 'modscrap' }, { number: 5 }]} labels={['DREAMSTREAM', 'EMOTIONCHIP', 'MODSCRAP', 'NEUROMARKET']} renderMedia={(item, playback) => <Loop number={item.number} prepare={playback.visibleNearby} />} description="SYNTHBODY.EXE gameplay animations" />
     </section>
   )
 }

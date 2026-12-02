@@ -1,0 +1,147 @@
+@font-face { font-family: 'IBM Plex Mono'; src: url('assets/ibm-plex-mono.ttf'); }
+@page { size: 320mm 180mm; margin: 0; }
+* { box-sizing: border-box; }
+html, body { margin: 0; background: #000; color: #e6e6e3; font-family: 'Helvetica Neue', Arial, sans-serif; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+a { color: inherit; text-decoration: none; font: 8px/1.6 'IBM Plex Mono', monospace; }
+p { margin: 0 0 16px; font-size: 14px; line-height: 1.6; font-weight: 400; }
+h1, h2, h3 { font-weight: 500; letter-spacing: -.045em; margin: 0; }
+h2 { font-size: 24px; line-height: 1.15; }
+h3 { font-size: 20px; }
+img { display: block; max-width: 100%; object-fit: contain; }
+figure { margin: 0; min-width: 0; }
+figcaption, .mono, footer { font: 9px/1.6 'IBM Plex Mono', monospace; letter-spacing: .02em; }
+.mono { color: #999; }
+figcaption { margin-top: 12px; color: #999; }
+figcaption:empty { display: none; }
+figcaption span { display: block; color: #777; margin-top: 3px; }
+.page { width: 320mm; height: 180mm; position: relative; padding: 44px 56px 52px; overflow: hidden; break-after: page; background: #000; }
+header { display: flex; flex-direction: column; gap: 12px; margin-bottom: 30px; }
+footer { position: absolute; bottom: 20px; left: 56px; right: 56px; display: flex; justify-content: space-between; color: #777; font-size: 8px; }
+footer span:nth-child(2) { position: absolute; left: 50%; transform: translateX(-50%); }
+.sr-only { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
+.bottom-link { position: absolute; bottom: 57px; right: 56px; }
+/* A website-first note precedes the visual cover. */
+.online-note { position: absolute; width: 610px; left: 50%; top: 50%; transform: translate(-50%,-50%); text-align: center; }
+.online-page footer { display: none; }
+.online-note p { font-size: 16px; line-height: 1.75; }
+.online-note .secondary { font-size: 13px; color: #999; }
+.online-note a { display: inline-block; font-size: 14px; margin-top: 12px; }
+/* Original homepage frame, name positioned on the split-panel divider. */
+.cover, .hero, .title-page { padding: 0; }
+.cover-image, .hero-image, .title-page-image { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.cover-name { position: absolute; left: 56px; top: 51%; white-space: nowrap; font-size: 46px; color: #fff; }
+.cover-url { position: absolute; right: 56px; top: calc(51% + 27px); font-size: 9px; }
+.title-page-image { inset: 40px; width: calc(100% - 80px); height: calc(100% - 80px); object-fit: contain; }
+.title-page footer { display: none; }
+/* Reuse the website's measured cover geometry. */
+.website-cover-shade { position: absolute; inset: 0; background: linear-gradient(90deg,#080808cc,#08080855 65%,#08080899); }
+.website-cover-0 .website-cover-shade { background: linear-gradient(90deg,#08080833,#0808080d 65%,#08080844); }
+.website-cover-3 .website-cover-shade { background: linear-gradient(90deg,#0002,transparent 65%,#0002); }
+.website-project-number { position: absolute; color: #e6e6e3; white-space: nowrap; }
+.website-title-frame { position: absolute; overflow: hidden; }
+.website-title-art { position: absolute; display: block; object-fit: fill; }
+.website-cover-0 .website-title-art { filter: brightness(0) invert(1); }
+.website-cover footer { display: none; }
+/* A single, concise profile page. */
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 55px; align-items: center; height: 435px; }
+.about-grid > img { width: 100%; height: 390px; object-fit: contain; }
+.about-grid p { font-size: 14px; line-height: 1.65; }
+.about-grid p.lead { font-size: 17px; line-height: 1.5; letter-spacing: -.02em; margin-bottom: 24px; }
+/* Keep the existing practice page composition. */
+.page[data-section="PRACTICE"] h2 { font-size: 30px; }
+.statement { display: grid; gap: 35px; width: 94%; margin-top: 35px; }
+.statement > div { display: grid; grid-template-columns: 60px 1fr; gap: 20px; }
+.statement > div section > .mono { display: block; margin-bottom: 9px; }
+.statement p { font-size: 25px; line-height: 1.25; letter-spacing: -.04em; }
+.index { display: grid; gap: 12px; }
+.index > a { display: grid; grid-template-columns: 40px 145px 1fr 30px; align-items: center; gap: 28px; padding: 9px 0; border-bottom: .5px solid #292929; }
+.index img { height: 82px; width: 145px; object-fit: cover; }
+.index h3 { font: 500 22px 'Helvetica Neue',Arial,sans-serif; letter-spacing: -.04em; margin-bottom: 8px; }
+/* All four statements occupy a dedicated, centred page. */
+.project-statement-only { position: absolute; top: 50%; left: 50%; width: 82%; transform: translate(-50%,-50%); }
+.project-statement-only .intro { font-size: 17px; line-height: 1.8; letter-spacing: -.015em; text-transform: uppercase; text-align: justify; text-align-last: justify; margin: 0 0 27px; }
+.project-statement-only .intro:last-child { margin-bottom: 0; }
+/* Both gameplay / parallel-system pairs on one page. */
+.parallel-text { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; width: 100%; margin-bottom: 18px; }
+.parallel-text p { font-size: 11px; margin-bottom: 8px; text-align: justify; text-align-last: justify; }
+.parallel-text .mono { font-size: 9px; color: #bbb; }
+.pair-labels { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 7px; }
+.paired { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 24px; }
+.paired-two img { height: 158px; width: 100%; object-fit: contain; }
+/* Equal, uncomplicated image sequences. */
+.editorial-stills, .passages, .stages, .layers { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 24px; position: absolute; left: 56px; right: 56px; top: 50%; transform: translateY(-50%); }
+.editorial-stills img, .passages img, .stages img, .layers img { width: 100%; height: 220px; object-fit: contain; }
+.layer-layout { position: absolute; top: 120px; bottom: 65px; left: 56px; right: 56px; display: grid; grid-template-columns: 430px 1fr; gap: 40px; align-items: center; }
+.layers { position: static; transform: none; display: grid; grid-template-columns: 1fr; gap: 12px; margin: 0; }
+.layers figure { width: 100%; justify-self: end; }
+.layers img { height: 142px; width: 100%; object-fit: contain; object-position: center; }
+.layers figcaption { margin-top: 3px; }
+.layer-copy p { text-align-last: justify; text-align: justify; font-size: 13px; line-height: 1.65; }
+.installation { margin-top: 42px; }
+.installation img { width: 100%; height: 360px; }
+.render-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 65px; }
+.render-pair img { height: 290px; width: 100%; }
+.render-pair figcaption { font-size: 8px; }
+/* Full transcript in a centred, readable editorial text block. */
+.narrative-full { position: absolute; left: 90px; right: 90px; top: 140px; height: 470px; columns: 3; column-gap: 34px; column-fill: balance; }
+.narrative-full p { font: 400 11.5px/1.5 'Helvetica Neue',Arial,sans-serif; text-align: justify; margin-bottom: 12px; }
+/* Two contiguous, centred strips with three scenes each. */
+.environment-label { position: absolute; top: 116px; left: 56px; }
+.environment-strips { position: absolute; left: 56px; right: 56px; top: 145px; display: grid; gap: 22px; }
+.environment-strips > div { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 0; }
+.environment-strips img { width: 100%; height: auto; aspect-ratio: 28 / 17; object-fit: fill; }
+.synth-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 32px; }
+.synth-grid img { height: 180px; width: 100%; }
+/* Keep space for the heading, but enlarge the complete narrative graphic. */
+.page:has(.poem) header { gap: 8px; margin-bottom: 15px; }
+.poem { height: 510px; display: flex; justify-content: center; }
+.poem img { height: 100%; width: auto; max-width: 100%; object-fit: contain; }
+.page:has(.poem) .bottom-link { bottom: 43px; }
+.lab-grid { display: grid; }
+.lab-eight { grid-template-columns: repeat(4,minmax(0,1fr)); gap: 42px 22px; margin-top: 40px; }
+.lab-eight img { height: 145px; width: 100%; }
+.lab-eight figcaption { font-size: 9px; line-height: 1.5; margin-top: 12px; }
+.lab-eight figcaption span { font-size: 8px; }
+.skills { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 48px; margin-top: 50px; }
+.skills h3 { font: 9px 'IBM Plex Mono',monospace; color: #888; margin-bottom: 22px; letter-spacing: 0; }
+.skills p { font-size: 17px; line-height: 1.65; }
+.contact-invitation { font-size: 32px; line-height: 1.2; letter-spacing: -.035em; margin-top: 70px; }
+.contact-links { display: grid; gap: 12px; margin-top: 45px; }
+.contact-links a { font-size: 11px; }
+
+/* Contact follows the website composition at the document's title scale. */
+.contact-top { display: flex; justify-content: space-between; align-items: center; }
+.contact-title { margin-top: 30px; font-size: 24px; }
+.contact-opportunities { width: 350px; margin-top: 30px; font-size: 10px; line-height: 1.8; }
+.contact-details { margin-top: 95px; display: grid; gap: 32px; }
+.contact-details > div { display: grid; grid-template-columns: 195px 1fr; align-items: baseline; }
+.contact-details a { width: fit-content; font: 500 40px/1.3 'Helvetica Neue',Arial,sans-serif; letter-spacing: -.045em; border-bottom: .5px solid #777; }
+
+/* Profile text uses consistent flush edges. */
+.about-grid p { text-align: justify; text-align-last: justify; }
+/* Restore a clear horizontal reading order for the three layers. */
+.layer-layout { top: 165px; bottom: auto; display: flex; flex-direction: column; gap: 36px; align-items: stretch; }
+.layers { order: 0; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 24px; }
+.layers figure { width: 100%; }
+.layers img { height: 230px; width: 100%; object-fit: contain; }
+.layers figcaption { margin-top: 10px; }
+.layer-copy { order: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+.layer-copy p { font-size: 13px; line-height: 1.7; margin: 0; }
+
+.layer-copy { display: block; width: 100%; }
+.layer-copy p { text-align: justify; text-align-last: justify; }
+
+.layer-copy p { text-wrap: balance; }
+
+.skills-heading-spacer { height: 32px; }
+
+.paired-two { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 25px; }
+.parallel-pair-row { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.parallel-centre-labels { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); display: grid; gap: 8px; text-align: center; }
+.parallel-centre-labels .mono { font-size: 8px; }
+
+.paired-two { position: relative; }
+.parallel-column-label { position: absolute; top: 50%; transform: translateY(-50%); z-index: 1; }
+.parallel-column-label .mono { font-size: 8px; }
+.gameplay-column-label { left: 0; }
+.system-column-label { left: calc(50% + 12px); }

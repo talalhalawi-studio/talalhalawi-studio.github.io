@@ -1,0 +1,10 @@
+{
+  "name": "talal-halawi-print-portfolio",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "layout": "node generate.mjs",
+    "export": "cd .. && node portfolio-pdf/export.mjs"
+  },
+  "devDependencies": { "playwright-core": "1.65.1" }
+}

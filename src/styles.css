@@ -831,3 +831,16 @@ html.project-snap-enabled.project-snap-active { scroll-snap-type: y mandatory; }
     top: calc(var(--pale-letter-top, .1em) - var(--pale-letter-height, .9em) * 2.5358333333 - 1px);
   }
 }
+
+/* Decorative cover videos never receive Safari's click-to-toggle controls. */
+.cover-background-video { pointer-events: none; }
+.cover-background-video::-webkit-media-controls,
+.cover-background-video::-webkit-media-controls-enclosure,
+.cover-background-video::-webkit-media-controls-panel,
+.cover-background-video::-webkit-media-controls-overlay-play-button,
+.cover-background-video::-webkit-media-controls-play-button,
+.cover-background-video::-webkit-media-controls-start-playback-button {
+  display: none !important;
+  opacity: 0 !important;
+  -webkit-appearance: none;
+}

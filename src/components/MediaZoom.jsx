@@ -16,6 +16,7 @@ export default function MediaZoom({ src, description, type = 'image', poster, cl
     const source = trigger.current.getBoundingClientRect()
     const previousOverflow = document.body.style.overflow
     element.showModal()
+    document.dispatchEvent(new Event('portfolio:media-dialog'))
     element.focus({ preventScroll: true })
     document.body.style.overflow = 'hidden'
     viewport.current.scrollLeft = (viewport.current.scrollWidth - viewport.current.clientWidth) / 2
@@ -34,6 +35,7 @@ export default function MediaZoom({ src, description, type = 'image', poster, cl
       element.classList.remove('is-returning')
       if (trigger.current) trigger.current.style.visibility = ''
       element.close()
+      document.dispatchEvent(new Event('portfolio:media-dialog'))
       document.body.style.overflow = previousOverflow
       trigger.current?.focus({ preventScroll: true })
     }

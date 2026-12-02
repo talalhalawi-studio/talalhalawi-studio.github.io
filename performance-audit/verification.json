@@ -1,0 +1,234 @@
+[
+  {
+    "engine": "chrome",
+    "width": 1440,
+    "route": "/project/synthbody-exe",
+    "overflow": false,
+    "playing": [
+      {
+        "src": "loop-4-web.mp4",
+        "opacity": "0.589924",
+        "copy": "false"
+      },
+      {
+        "src": "modscrap-web.mp4",
+        "opacity": "0.590076",
+        "copy": "false"
+      }
+    ],
+    "sourced": 3,
+    "errors": []
+  },
+  {
+    "engine": "chrome",
+    "width": 1440,
+    "route": "/project/buddha-animation",
+    "overflow": false,
+    "playing": [
+      {
+        "src": "title-loop-hq.mp4"
+      },
+      {
+        "src": "study-02-hq.mp4",
+        "opacity": "1",
+        "copy": "false"
+      }
+    ],
+    "sourced": 3,
+    "errors": []
+  },
+  {
+    "engine": "chrome",
+    "width": 1440,
+    "route": "/lab",
+    "overflow": false,
+    "playing": [
+      {
+        "src": "tracking-study.mp4",
+        "opacity": "1",
+        "copy": "false"
+      },
+      {
+        "src": "tunnel-study.mp4",
+        "opacity": "0.18",
+        "copy": "false"
+      }
+    ],
+    "sourced": 2,
+    "errors": []
+  },
+  {
+    "engine": "chrome",
+    "width": 1440,
+    "route": "/project/hidden-infrastructure",
+    "overflow": false,
+    "playing": [
+      {
+        "src": "orbit.mp4",
+        "opacity": "0.675197"
+      },
+      {
+        "src": "surface.mp4",
+        "opacity": "0.324803"
+      }
+    ],
+    "sourced": 3,
+    "errors": []
+  },
+  {
+    "engine": "chrome",
+    "width": 1024,
+    "route": "/project/synthbody-exe",
+    "overflow": false,
+    "playing": [
+      {
+        "src": "loop-4-web.mp4",
+        "opacity": "0.591373",
+        "copy": "false"
+      },
+      {
+        "src": "modscrap-web.mp4",
+        "opacity": "0.588627",
+        "copy": "false"
+      }
+    ],
+    "sourced": 3,
+    "errors": []
+  },
+  {
+    "engine": "chrome",
+    "width": 1024,
+    "route": "/project/buddha-animation",
+    "overflow": false,
+    "playing": [
+      {
+        "src": "title-loop-hq.mp4"
+      },
+      {
+        "src": "study-02-hq.mp4",
+        "opacity": "1",
+        "copy": "false"
+      }
+    ],
+    "sourced": 3,
+    "errors": []
+  },
+  {
+    "engine": "chrome",
+    "width": 1024,
+    "route": "/lab",
+    "overflow": false,
+    "playing": [
+      {
+        "src": "tracking-study.mp4",
+        "opacity": "1",
+        "copy": "false"
+      },
+      {
+        "src": "tunnel-study.mp4",
+        "opacity": "0.18",
+        "copy": "false"
+      }
+    ],
+    "sourced": 2,
+    "errors": []
+  },
+  {
+    "engine": "chrome",
+    "width": 1024,
+    "route": "/project/hidden-infrastructure",
+    "overflow": false,
+    "playing": [
+      {
+        "src": "orbit.mp4",
+        "opacity": "0.675197"
+      },
+      {
+        "src": "surface.mp4",
+        "opacity": "0.324803"
+      }
+    ],
+    "sourced": 3,
+    "errors": []
+  },
+  {
+    "engine": "chrome",
+    "width": 390,
+    "route": "/project/synthbody-exe",
+    "overflow": false,
+    "playing": [
+      {
+        "src": "loop-4-web.mp4",
+        "opacity": "0.589237",
+        "copy": "false"
+      },
+      {
+        "src": "modscrap-web.mp4",
+        "opacity": "0.590763",
+        "copy": "false"
+      }
+    ],
+    "sourced": 4,
+    "errors": []
+  },
+  {
+    "engine": "chrome",
+    "width": 390,
+    "route": "/project/buddha-animation",
+    "overflow": false,
+    "playing": [
+      {
+        "src": "title-loop-hq.mp4"
+      },
+      {
+        "src": "study-02-hq.mp4",
+        "opacity": "1",
+        "copy": "false"
+      }
+    ],
+    "sourced": 3,
+    "errors": []
+  },
+  {
+    "engine": "chrome",
+    "width": 390,
+    "route": "/lab",
+    "overflow": false,
+    "playing": [
+      {
+        "src": "tracking-study.mp4",
+        "opacity": "1",
+        "copy": "false"
+      },
+      {
+        "src": "tunnel-study.mp4",
+        "opacity": "0.18",
+        "copy": "false"
+      }
+    ],
+    "sourced": 2,
+    "errors": []
+  },
+  {
+    "engine": "chrome",
+    "width": 390,
+    "route": "/project/hidden-infrastructure",
+    "overflow": false,
+    "playing": [
+      {
+        "src": "orbit.mp4",
+        "opacity": "0.675197"
+      },
+      {
+        "src": "surface.mp4",
+        "opacity": "0.324803"
+      }
+    ],
+    "sourced": 2,
+    "errors": []
+  },
+  {
+    "engine": "webkit",
+    "error": "browserType.launch: Target page, context or browser has been closed\nBrowser logs:\n\n<launching> /tmp/portfolio-browser/browsers/webkit-2388/Playwright.app/Contents/MacOS/Playwright --inspector-pipe --headless --no-startup-window\n<launched> pid=26803\n[pid=26803][err] dyld[26803]: Symbol not found: _OBJC_CLASS_$__WKBrowserContext\n[pid=26803][err]   Referenced from: <FD6FBC05-25B2-3A63-B3E9-2C3518B6AF64> /private/tmp/portfolio-browser/browsers/webkit-2388/Playwright.app/Contents/MacOS/Playwright\n[pi"
+  }
+]

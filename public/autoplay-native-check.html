@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Native autoplay check</title>
+<style>html,body{margin:0;background:#000;color:#fff;font:14px/1.6 monospace}video{display:block;width:100vw;height:100svh;object-fit:cover}pre{position:fixed;bottom:20px;left:20px;padding:16px;background:#fff;color:#111;max-width:85vw;white-space:pre-wrap;pointer-events:none}</style>
+</head>
+<body>
+<video autoplay muted loop playsinline webkit-playsinline preload="auto" src="/media/home/opening-high-quality.mp4"></video>
+<pre id="status">NATIVE AUTOPLAY CHECK — loading</pre>
+<script>
+const video = document.querySelector('video');
+const status = document.querySelector('#status');
+// Observe native autoplay; deliberately never call play() or pause().
+const report = () => { status.textContent = `NATIVE AUTOPLAY CHECK\n${video.paused ? 'PAUSED' : 'PLAYING'}\nReady: ${video.readyState} / Time: ${video.currentTime.toFixed(1)}\nMuted: ${video.muted} / Inline: ${video.playsInline}\nBrowser: ${navigator.userAgent}`; };
+for (const event of ['loadedmetadata','loadeddata','canplay','playing','pause','error']) video.addEventListener(event, report);
+setInterval(report, 500);
+</script>
+</body>
+</html>

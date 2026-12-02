@@ -1,0 +1,210 @@
+[
+  {
+    "width": 1210,
+    "height": 681,
+    "number": {
+      "left": 120.984375,
+      "top": 323.8046875,
+      "width": 189.015625,
+      "height": 33.390625,
+      "font": "500 29.04px / 33.396px \"Helvetica Neue\", Arial, sans-serif",
+      "letterSpacing": "-1.3068px",
+      "color": "rgb(230, 230, 227)",
+      "objectFit": "fill",
+      "opacity": "1",
+      "filter": "none"
+    },
+    "frame": {
+      "left": 949.125,
+      "top": 327.9609375,
+      "width": 139.875,
+      "height": 23.265625,
+      "font": "500 24.2px / 27.83px \"Helvetica Neue\", Arial, sans-serif",
+      "letterSpacing": "-1.089px",
+      "color": "rgb(255, 255, 255)",
+      "objectFit": "fill",
+      "opacity": "1",
+      "filter": "none"
+    },
+    "art": {
+      "left": 942.25,
+      "top": 313.1171875,
+      "width": 153.71875,
+      "height": 53.796875,
+      "font": "500 24.2px / 27.83px \"Helvetica Neue\", Arial, sans-serif",
+      "letterSpacing": "-1.089px",
+      "color": "rgb(255, 255, 255)",
+      "objectFit": "fill",
+      "opacity": "1",
+      "filter": "none"
+    },
+    "video": {
+      "left": 0,
+      "top": 0,
+      "width": 1210,
+      "height": 681,
+      "font": "16px \"IBM Plex Mono\", monospace",
+      "letterSpacing": "normal",
+      "color": "rgb(211, 211, 211)",
+      "objectFit": "cover",
+      "opacity": "1",
+      "filter": "none"
+    }
+  },
+  {
+    "width": 1210,
+    "height": 681,
+    "number": {
+      "left": 120.984375,
+      "top": 323.796875,
+      "width": 194.390625,
+      "height": 33.390625,
+      "font": "500 29.04px / 33.396px \"Helvetica Neue\", Arial, sans-serif",
+      "letterSpacing": "-1.3068px",
+      "color": "rgb(230, 230, 227)",
+      "objectFit": "fill",
+      "opacity": "1",
+      "filter": "none"
+    },
+    "frame": {
+      "left": 858.21875,
+      "top": 274.5,
+      "width": 230.78125,
+      "height": 123.078125,
+      "font": "500 24.2px / 27.83px \"Helvetica Neue\", Arial, sans-serif",
+      "letterSpacing": "-1.089px",
+      "color": "rgb(230, 230, 227)",
+      "objectFit": "fill",
+      "opacity": "1",
+      "filter": "none"
+    },
+    "art": {
+      "left": 735.140625,
+      "top": 197.578125,
+      "width": 479.09375,
+      "height": 310.765625,
+      "font": "500 24.2px / 27.83px \"Helvetica Neue\", Arial, sans-serif",
+      "letterSpacing": "-1.089px",
+      "color": "rgb(230, 230, 227)",
+      "objectFit": "fill",
+      "opacity": "1",
+      "filter": "none"
+    },
+    "video": {
+      "left": 0,
+      "top": 0,
+      "width": 1210,
+      "height": 681,
+      "font": "16px \"IBM Plex Mono\", monospace",
+      "letterSpacing": "normal",
+      "color": "rgb(211, 211, 211)",
+      "objectFit": "cover",
+      "opacity": "1",
+      "filter": "none"
+    }
+  },
+  {
+    "width": 1210,
+    "height": 681,
+    "number": {
+      "left": 120.984375,
+      "top": 323.8046875,
+      "width": 220.296875,
+      "height": 33.390625,
+      "font": "500 29.04px / 33.396px \"Helvetica Neue\", Arial, sans-serif",
+      "letterSpacing": "-1.3068px",
+      "color": "rgb(230, 230, 227)",
+      "objectFit": "fill",
+      "opacity": "1",
+      "filter": "none"
+    },
+    "frame": {
+      "left": 899.65625,
+      "top": 325.0703125,
+      "width": 189.34375,
+      "height": 29.78125,
+      "font": "500 24.2px / 27.83px \"Helvetica Neue\", Arial, sans-serif",
+      "letterSpacing": "-1.089px",
+      "color": "rgb(230, 230, 227)",
+      "objectFit": "fill",
+      "opacity": "1",
+      "filter": "none"
+    },
+    "art": {
+      "left": 891.015625,
+      "top": 304.8984375,
+      "width": 208.75,
+      "height": 69.578125,
+      "font": "500 24.2px / 27.83px \"Helvetica Neue\", Arial, sans-serif",
+      "letterSpacing": "-1.089px",
+      "color": "rgb(230, 230, 227)",
+      "objectFit": "fill",
+      "opacity": "1",
+      "filter": "none"
+    },
+    "video": {
+      "left": 0,
+      "top": 0,
+      "width": 1210,
+      "height": 681,
+      "font": "16px \"IBM Plex Mono\", monospace",
+      "letterSpacing": "normal",
+      "color": "rgb(211, 211, 211)",
+      "objectFit": "cover",
+      "opacity": "1",
+      "filter": "none"
+    }
+  },
+  {
+    "width": 1210,
+    "height": 681,
+    "number": {
+      "left": 120.984375,
+      "top": 323.8046875,
+      "width": 207.078125,
+      "height": 33.390625,
+      "font": "500 29.04px / 33.396px \"Helvetica Neue\", Arial, sans-serif",
+      "letterSpacing": "-1.3068px",
+      "color": "rgb(230, 230, 227)",
+      "objectFit": "fill",
+      "opacity": "1",
+      "filter": "none"
+    },
+    "frame": {
+      "left": 910.453125,
+      "top": 324.6796875,
+      "width": 178.546875,
+      "height": 53.046875,
+      "font": "500 24.2px / 27.83px \"Helvetica Neue\", Arial, sans-serif",
+      "letterSpacing": "-1.089px",
+      "color": "rgb(230, 230, 227)",
+      "objectFit": "fill",
+      "opacity": "1",
+      "filter": "none"
+    },
+    "art": {
+      "left": 888.015625,
+      "top": 311.9296875,
+      "width": 212,
+      "height": 77.21875,
+      "font": "500 24.2px / 27.83px \"Helvetica Neue\", Arial, sans-serif",
+      "letterSpacing": "-1.089px",
+      "color": "rgb(230, 230, 227)",
+      "objectFit": "fill",
+      "opacity": "1",
+      "filter": "none"
+    },
+    "video": {
+      "left": 0,
+      "top": 0,
+      "width": 1210,
+      "height": 681,
+      "font": "16px \"IBM Plex Mono\", monospace",
+      "letterSpacing": "normal",
+      "color": "rgb(211, 211, 211)",
+      "objectFit": "cover",
+      "opacity": "1",
+      "filter": "none"
+    }
+  }
+]

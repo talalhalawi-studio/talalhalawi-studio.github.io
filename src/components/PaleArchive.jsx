@@ -1,3 +1,4 @@
+import useViewportVideo from '../hooks/useViewportVideo'
 import { useEffect, useRef, useState } from 'react'
 import MediaZoom from './MediaZoom'
 import PaleStillSequence from './PaleStillSequence'
@@ -78,39 +79,15 @@ function InteractionPair({ sequence, paused }) {
 export function PaleLoop({ paused, zoomable = true, media = paleTitleLoop, description = 'The Pale animated title', className = 'pale-title-loop', dialogClassName = 'pale-still-lightbox pale-title-lightbox' }) {
   const video = useRef(null)
   const [hasFrame, setHasFrame] = useState(false)
-  useEffect(() => {
-    const element = video.current
-    element.muted = true
-    element.defaultMuted = true
-    let visible = false
-    const sync = () => {
-      if (visible && !paused && !document.hidden) element.play().catch(() => {})
-      else element.pause()
-    }
-    const observer = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting
-      sync()
-    }, { threshold: .05 })
-    observer.observe(element)
-    element.addEventListener('loadeddata', sync)
-    element.addEventListener('canplay', sync)
-    document.addEventListener('visibilitychange', sync)
-    return () => {
-      observer.disconnect()
-      element.removeEventListener('loadeddata', sync)
-      element.removeEventListener('canplay', sync)
-      document.removeEventListener('visibilitychange', sync)
-      element.pause()
-    }
-  }, [paused])
+  useViewportVideo(video, asset(media.src), { paused })
   const Wrapper = zoomable ? MediaZoom : 'div'
   const wrapperProps = zoomable ? { src: asset(media.src), poster: asset(media.poster), type: 'video', aspectRatio: media.aspectRatio || '16 / 9', description, className: 'pale-still-open', dialogClassName } : { className: 'pale-loop-static' }
   return (
     <section className={className} aria-label={description}>
       <Wrapper {...wrapperProps}>
         <span className="pale-loop-preview" style={{ aspectRatio: media.aspectRatio || '16 / 9' }}>
-          <img src={asset(media.poster)} alt="" aria-hidden="true" decoding="async" />
-          <video ref={video} style={{ opacity: hasFrame ? 1 : 0 }} src={asset(media.src)} poster={asset(media.poster)} muted loop playsInline autoPlay={!paused} preload="metadata" onPlaying={() => setHasFrame(true)} aria-label={description} />
+          <img src={asset(media.poster)} alt="" aria-hidden="true" loading="lazy" decoding="async" />
+          <video ref={video} style={{ opacity: hasFrame ? 1 : 0 }} poster={asset(media.poster)} muted loop playsInline preload="none" onPlaying={() => setHasFrame(true)} aria-label={description} />
         </span>
       </Wrapper>
     </section>

@@ -18,7 +18,6 @@ export default function VesselLoop({ media, paused, playbackActive = true, prepa
     let requested = false
     let alive = true
     let intent = 0
-    let releaseTimer = 0
     element.muted = true
     element.defaultMuted = true
     element.controls = false
@@ -33,21 +32,8 @@ export default function VesselLoop({ media, paused, playbackActive = true, prepa
         element.src = asset(media.src)
         element.load()
       }
-      clearTimeout(releaseTimer)
-      if (loaded && (!near || !current.prepare || current.paused)) {
-        // Release decoded surfaces and buffered data after the media leaves
-        // the preload window; a short grace period avoids scroll-edge churn.
-        releaseTimer = setTimeout(() => {
-          loaded = false
-          requested = false
-          intent++
-          element.pause()
-          element.removeAttribute('src')
-          element.load()
-          if (alive) setHasFrame(false)
-        }, 900)
-      }
-      const shouldPlay = loaded && visible && current.playbackActive && !current.paused && !document.hidden
+      const modal = document.querySelector('dialog[open]')
+      const shouldPlay = (!modal || modal.contains(element)) && loaded && visible && current.playbackActive && !current.paused && !document.hidden
       if (!shouldPlay) {
         intent++
         requested = false
@@ -70,18 +56,19 @@ export default function VesselLoop({ media, paused, playbackActive = true, prepa
     element.addEventListener('loadeddata', sync)
     element.addEventListener('canplay', sync)
     document.addEventListener('visibilitychange', sync)
+    document.addEventListener('portfolio:media-dialog', sync)
     // Retry only after a trusted gesture if a browser has blocked muted autoplay.
     document.addEventListener('pointerdown', sync, { passive: true })
     return () => {
       alive = false
       intent++
-      clearTimeout(releaseTimer)
       refresh.current = null
       preloadObserver.disconnect()
       playbackObserver.disconnect()
       element.removeEventListener('loadeddata', sync)
       element.removeEventListener('canplay', sync)
       document.removeEventListener('visibilitychange', sync)
+      document.removeEventListener('portfolio:media-dialog', sync)
       document.removeEventListener('pointerdown', sync)
       element.pause()
       element.removeAttribute('src')

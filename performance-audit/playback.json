@@ -1,0 +1,43 @@
+{
+  "pair": [
+    {
+      "paused": false,
+      "time": 5.6352,
+      "quality": {
+        "total": 344,
+        "dropped": 1
+      }
+    },
+    {
+      "paused": false,
+      "time": 5.6354,
+      "quality": {
+        "total": 344,
+        "dropped": 1
+      }
+    }
+  ],
+  "frames": {
+    "medianFrameMs": 16.699999999999818,
+    "frames": 182,
+    "media": [
+      {
+        "file": "passage-hq.mp4",
+        "total": 117,
+        "dropped": 0
+      }
+    ]
+  },
+  "zoom": {
+    "open": true,
+    "backgroundPlaying": 0,
+    "zoomPlaying": 1
+  },
+  "closed": {
+    "open": false,
+    "playing": 4
+  },
+  "reduced": {
+    "playing": 0
+  }
+}

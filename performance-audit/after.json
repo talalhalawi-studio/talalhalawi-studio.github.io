@@ -1,0 +1,290 @@
+[
+  {
+    "route": "/",
+    "initial": {
+      "videos": 5,
+      "sourced": 1,
+      "playing": 1,
+      "hiddenPlaying": 1,
+      "heap": 8537896,
+      "mediaRequests": 1,
+      "bytes": 1254746
+    },
+    "checkpoints": [
+      {
+        "selector": ".project-covers",
+        "videos": 5,
+        "sourced": 4,
+        "playing": 1,
+        "hiddenPlaying": 1,
+        "heap": 10117135
+      }
+    ],
+    "totalVideoBytes": 1829238,
+    "mediaRequests": 4,
+    "media": [
+      "home/opening-high-quality.mp4",
+      "hidden-infrastructure/cover-background-hq60.mp4",
+      "buddha/cover-background.mp4",
+      "synthbody/cover-corridor-smooth60.mp4"
+    ],
+    "maxConcurrentVideoRequests": 4,
+    "longTasks": {
+      "count": 2,
+      "total": 309,
+      "max": 176
+    },
+    "metrics": {
+      "TaskDuration": 0.805526,
+      "ScriptDuration": 0.306157,
+      "LayoutDuration": 0.08806,
+      "JSHeapUsedSize": 7117796
+    }
+  },
+  {
+    "route": "/project/the-pale",
+    "initial": {
+      "videos": 6,
+      "sourced": 0,
+      "playing": 0,
+      "hiddenPlaying": 0,
+      "heap": 7557300,
+      "mediaRequests": 0,
+      "bytes": 0
+    },
+    "checkpoints": [
+      {
+        "selector": ".pale-title-loop",
+        "videos": 6,
+        "sourced": 1,
+        "playing": 1,
+        "hiddenPlaying": 0,
+        "heap": 9364709
+      },
+      {
+        "selector": ".pale-sequences",
+        "videos": 6,
+        "sourced": 5,
+        "playing": 0,
+        "hiddenPlaying": 0,
+        "heap": 9655410
+      }
+    ],
+    "totalVideoBytes": 1466246,
+    "mediaRequests": 5,
+    "media": [
+      "the-pale/title-loop-clean.mp4",
+      "the-pale/interaction/gameplay-trio-01.mp4",
+      "the-pale/interaction/system-trio-01.mp4",
+      "the-pale/interaction/gameplay-trio-02.mp4",
+      "the-pale/interaction/system-trio-02.mp4"
+    ],
+    "maxConcurrentVideoRequests": 5,
+    "longTasks": {
+      "count": 2,
+      "total": 230,
+      "max": 135
+    },
+    "metrics": {
+      "TaskDuration": 0.73851,
+      "ScriptDuration": 0.288353,
+      "LayoutDuration": 0.09505,
+      "JSHeapUsedSize": 6656744
+    }
+  },
+  {
+    "route": "/project/hidden-infrastructure",
+    "initial": {
+      "videos": 4,
+      "sourced": 0,
+      "playing": 0,
+      "hiddenPlaying": 0,
+      "heap": 7726388,
+      "mediaRequests": 0,
+      "bytes": 0
+    },
+    "checkpoints": [
+      {
+        "selector": ".hi-layer-journey",
+        "videos": 4,
+        "sourced": 3,
+        "playing": 2,
+        "hiddenPlaying": 1,
+        "heap": 8940072
+      }
+    ],
+    "totalVideoBytes": 930758,
+    "mediaRequests": 3,
+    "media": [
+      "hidden-infrastructure/surface.mp4",
+      "hidden-infrastructure/orbit.mp4",
+      "hidden-infrastructure/subsurface.mp4"
+    ],
+    "maxConcurrentVideoRequests": 3,
+    "longTasks": {
+      "count": 2,
+      "total": 220,
+      "max": 135
+    },
+    "metrics": {
+      "TaskDuration": 0.646977,
+      "ScriptDuration": 0.260465,
+      "LayoutDuration": 0.090901,
+      "JSHeapUsedSize": 5941580
+    }
+  },
+  {
+    "route": "/project/buddha-animation",
+    "initial": {
+      "videos": 13,
+      "sourced": 0,
+      "playing": 0,
+      "hiddenPlaying": 0,
+      "heap": 7830178,
+      "mediaRequests": 0,
+      "bytes": 0
+    },
+    "checkpoints": [
+      {
+        "selector": ".pale-title-loop",
+        "videos": 13,
+        "sourced": 1,
+        "playing": 1,
+        "hiddenPlaying": 0,
+        "heap": 9532937
+      },
+      {
+        "selector": ".vessel-transformation",
+        "videos": 13,
+        "sourced": 7,
+        "playing": 4,
+        "hiddenPlaying": 0,
+        "heap": 9859041
+      }
+    ],
+    "totalVideoBytes": 1931976,
+    "mediaRequests": 7,
+    "media": [
+      "buddha/title-loop-hq.mp4",
+      "buddha/study-03-hq.mp4",
+      "buddha/study-01-hq.mp4",
+      "buddha/study-02-hq.mp4",
+      "buddha/stillness-hq.mp4",
+      "buddha/study-04-hq.mp4",
+      "buddha/passage-hq.mp4"
+    ],
+    "maxConcurrentVideoRequests": 7,
+    "longTasks": {
+      "count": 2,
+      "total": 239,
+      "max": 135
+    },
+    "metrics": {
+      "TaskDuration": 0.819372,
+      "ScriptDuration": 0.329875,
+      "LayoutDuration": 0.0897,
+      "JSHeapUsedSize": 6831772
+    }
+  },
+  {
+    "route": "/project/synthbody-exe",
+    "initial": {
+      "videos": 25,
+      "sourced": 0,
+      "playing": 0,
+      "hiddenPlaying": 0,
+      "heap": 8045560,
+      "mediaRequests": 0,
+      "bytes": 0
+    },
+    "checkpoints": [
+      {
+        "selector": ".synthbody-camera",
+        "videos": 25,
+        "sourced": 10,
+        "playing": 4,
+        "hiddenPlaying": 0,
+        "heap": 9668738
+      },
+      {
+        "selector": ".pale-still-sequence",
+        "videos": 25,
+        "sourced": 14,
+        "playing": 2,
+        "hiddenPlaying": 1,
+        "heap": 10514764
+      }
+    ],
+    "totalVideoBytes": 1777030,
+    "mediaRequests": 14,
+    "media": [
+      "synthbody/camera-scene-01-web.mp4",
+      "synthbody/camera-scene-07-web.mp4",
+      "synthbody/camera-scene-08-web.mp4",
+      "synthbody/camera-scene-03-web.mp4",
+      "synthbody/camera-scene-09-web.mp4",
+      "synthbody/camera-scene-02-web.mp4",
+      "synthbody/camera-scene-04-web.mp4",
+      "synthbody/camera-scene-10-web.mp4",
+      "synthbody/camera-scene-05-web.mp4",
+      "synthbody/camera-scene-11-web.mp4",
+      "synthbody/loop-4-web.mp4",
+      "synthbody/loop-3-trimmed-web.mp4",
+      "synthbody/loop-5-web.mp4",
+      "synthbody/modscrap-web.mp4"
+    ],
+    "maxConcurrentVideoRequests": 10,
+    "longTasks": {
+      "count": 2,
+      "total": 247,
+      "max": 136
+    },
+    "metrics": {
+      "TaskDuration": 1.00777,
+      "ScriptDuration": 0.386102,
+      "LayoutDuration": 0.091271,
+      "JSHeapUsedSize": 7498600
+    }
+  },
+  {
+    "route": "/lab",
+    "initial": {
+      "videos": 24,
+      "sourced": 3,
+      "playing": 3,
+      "hiddenPlaying": 2,
+      "heap": 8059875,
+      "mediaRequests": 3,
+      "bytes": 228742
+    },
+    "checkpoints": [
+      {
+        "selector": ".pale-still-sequence",
+        "videos": 24,
+        "sourced": 3,
+        "playing": 3,
+        "hiddenPlaying": 2,
+        "heap": 9320721
+      }
+    ],
+    "totalVideoBytes": 1052242,
+    "mediaRequests": 3,
+    "media": [
+      "lab/tunnel-study.mp4",
+      "lab/disintegration-experiment.mp4",
+      "lab/tracking-study.mp4"
+    ],
+    "maxConcurrentVideoRequests": 3,
+    "longTasks": {
+      "count": 2,
+      "total": 247,
+      "max": 135
+    },
+    "metrics": {
+      "TaskDuration": 0.759533,
+      "ScriptDuration": 0.314208,
+      "LayoutDuration": 0.074603,
+      "JSHeapUsedSize": 6324100
+    }
+  }
+]

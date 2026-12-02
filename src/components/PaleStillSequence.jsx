@@ -8,7 +8,7 @@ const wrap = (value, count) => ((value % count) + count) % count
 const asset = (path) => `${window.portfolioAssetBase || ''}${path}`
 const labels = ['MACHINE INTERACTION', 'SYMBOL INTERFACE', 'SCULPTURAL ENVIRONMENT']
 
-export default function PaleStillSequence({ stills, labels: topicLabels = labels, renderMedia, description = 'Project stills', neighborOpacity = .18, optimizeUpdates = false }) {
+export default function PaleStillSequence({ stills, labels: topicLabels = labels, renderMedia, description = 'Project stills', neighborOpacity = .18, optimizeUpdates = true }) {
   const subjects = topicLabels
   const root = useRef(null)
   const frame = useRef(null)
@@ -145,7 +145,7 @@ export default function PaleStillSequence({ stills, labels: topicLabels = labels
         <div className="pale-still-wheel-field">
           {actors.map(({ index, still }) => (
             <figure className="pale-still-actor" key={index} data-copy={index >= count}>
-              {renderMedia ? renderMedia(still, { active: index === active, nearby: index < count && Math.abs(index - active) <= 1 }) : <MediaZoom src={asset(still.src)} description={still.alt} className="pale-still-open" dialogClassName="pale-still-lightbox">
+              {renderMedia ? renderMedia(still, { active: index === active, nearby: index < count && Math.abs(index - active) <= 1, visibleNearby: Math.min(wrap(index - active, count * 3), wrap(active - index, count * 3)) <= 1 }) : <MediaZoom src={asset(still.src)} description={still.alt} className="pale-still-open" dialogClassName="pale-still-lightbox">
                 <img src={asset(still.src)} alt={still.alt} width={still.width} height={still.height} loading="lazy" decoding="async" />
               </MediaZoom>}
               <figcaption>{subjects[index % count]}</figcaption>

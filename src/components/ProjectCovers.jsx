@@ -34,6 +34,9 @@ export function CoverVideo({ src, poster, className = '', playbackControl = fals
     if (playbackControl || visible) loadSource()
     let disposed = false
     let recoveryFrame = 0
+    let playRequest = null
+    let retryTimer = 0
+    let retryCount = 0
     // Opt-in diagnostic view; absent from the normal portfolio experience.
     const diagnostic = playbackControl && new URLSearchParams(location.search).has('autoplay-check')
       ? document.createElement('pre') : null
@@ -52,12 +55,19 @@ export function CoverVideo({ src, poster, className = '', playbackControl = fals
       if (disposed) return
       if (visible && !preference.matches && !document.hidden) {
         loadSource()
-        if (video.paused) {
+        if (video.paused && !playRequest) {
           report('Requesting automatic playback…')
-          video.play().catch(error => {
+          playRequest = video.play().catch(error => {
             if (error.name !== 'AbortError') playbackFailure = `${error.name}: ${error.message}`
             report('Playback request rejected')
-          })
+            // Resource readiness can interrupt Safari's initial request. Retry
+            // briefly without waiting for a click; browser policy still applies.
+            if (retryCount < 3 && visible && !document.hidden) {
+              retryCount += 1
+              clearTimeout(retryTimer)
+              retryTimer = setTimeout(sync, 250 * retryCount)
+            }
+          }).finally(() => { playRequest = null })
         }
         else if (video.readyState >= 2) showVideo()
       } else {
@@ -103,6 +113,7 @@ export function CoverVideo({ src, poster, className = '', playbackControl = fals
     return () => {
       disposed = true
       diagnostic?.remove()
+      clearTimeout(retryTimer)
       cancelAnimationFrame(recoveryFrame)
       observer.disconnect()
       warmup.disconnect()
@@ -125,7 +136,7 @@ export function CoverVideo({ src, poster, className = '', playbackControl = fals
     }
   }, [videoSrc, playbackControl])
   return <>
-    <video ref={ref} className={className} poster={`${base}${poster}`} autoPlay={!window.matchMedia('(prefers-reduced-motion: reduce)').matches} muted loop playsInline controls={false} disablePictureInPicture preload={playbackControl ? 'auto' : 'none'} aria-hidden="true" />
+    <video ref={ref} className={`cover-background-video ${className}`} controlsList="nodownload nofullscreen noremoteplayback" disableRemotePlayback tabIndex={-1} poster={`${base}${poster}`} autoPlay={!window.matchMedia('(prefers-reduced-motion: reduce)').matches} muted loop playsInline controls={false} disablePictureInPicture preload={playbackControl ? 'auto' : 'none'} aria-hidden="true" />
     {playbackControl && !backgroundPlaying && <img className={className} src={`${base}${poster}`} alt="" aria-hidden="true" fetchPriority="high" />}
   </>
 }
