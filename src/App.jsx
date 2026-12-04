@@ -111,7 +111,7 @@ function About() {
         <aside className="about-facts" aria-label="Profile details">
           <div><h2>EDUCATION</h2><p>Third-year student<br />Design Academy Eindhoven</p></div>
           <div><h2>AREAS OF PRACTICE</h2><p>World-building<br />3D environments &amp; CGI<br />Interactive experiences<br />Real-time technology<br />Writing &amp; storytelling<br />Graphic design<br />3D modelling<br />Animation<br />Video editing<br />Creative coding</p></div>
-          <div><h2>TOOLS</h2><p>Unreal Engine<br />TouchDesigner<br />Blender<br />Three.js<br />p5.js<br />Figma<br />Rhino<br />AutoCAD<br />Adobe Premiere Pro<br />Adobe After Effects<br />Ableton Live<br />Adobe Photoshop<br />Visual Studio Code<br />OpenAI<br />Anthropic</p></div>
+          <div><h2>TOOLS</h2><p>Unreal Engine<br />TouchDesigner<br />Blender<br />Three.js<br />p5.js<br />Figma<br />Rhino<br />AutoCAD<br />Adobe Premiere Pro<br />Adobe After Effects<br />Ableton Live<br />Adobe Photoshop<br />Visual Studio Code<br />GitHub<br />OpenAI<br />Anthropic</p></div>
           {contact.cv && <a className="about-cv-link" href={contact.cv} download>DOWNLOAD CV</a>}
         </aside>
         <div className="about-editorial-copy">
@@ -128,7 +128,7 @@ function Contact() {
   return (
     <section className="page-section contact-page contact-editorial">
       <header className="secondary-heading">
-        <div className="contact-heading-top secondary-kicker"><span>GET IN TOUCH</span><span>EINDHOVEN, NETHERLANDS</span></div>
+        <div className="contact-heading-top secondary-kicker"><span>GET IN TOUCH</span><span>NETHERLANDS</span></div>
         <h1>CONTACT</h1>
         <p className="contact-availability">OPEN TO INTERNSHIPS, COLLABORATIONS AND CREATIVE OPPORTUNITIES.</p>
       </header>

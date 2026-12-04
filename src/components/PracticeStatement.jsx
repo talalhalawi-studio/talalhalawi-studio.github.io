@@ -320,7 +320,7 @@ export default function PracticeStatement() {
         tabIndex={0}
         onKeyDown={keyboard}
       >
-        <p className="statement-corner statement-corner--label">BASED IN EINDHOVEN, THE NETHERLANDS</p>
+        <p className="statement-corner statement-corner--label">BASED IN THE NETHERLANDS</p>
         <div
           className="statement-corner statement-corner--counter"
           aria-hidden="true"

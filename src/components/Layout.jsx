@@ -43,7 +43,7 @@ export function Footer() {
         <Link to="/" className="footer-name">TALAL HALAWI</Link>
         <span>© {new Date().getFullYear()} TALAL HALAWI</span>
         <a href={`mailto:${contact.email}`}>{contact.email}</a>
-        {contact.instagram ? <a href={contact.instagram} target="_blank" rel="noreferrer">INSTAGRAM ↗</a> : <span>BASED IN EINDHOVEN, NL</span>}
+        {contact.instagram ? <a href={contact.instagram} target="_blank" rel="noreferrer">INSTAGRAM ↗</a> : <span>BASED IN THE NETHERLANDS</span>}
       </div>
     </footer>
   )
