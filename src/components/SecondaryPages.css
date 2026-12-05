@@ -137,3 +137,8 @@
   font: 400 9px/1.8 var(--mono);
   letter-spacing: .06em;
 }
+
+/* About skills: one section with two clear categories. */
+.about-skills { display: flex; flex-direction: column; gap: 26px; }
+.about-facts .about-skills > h2 { margin-bottom: 0; color: #e6e6e3; font: 500 clamp(20px, 2vw, 28px)/1.15 'Helvetica Neue', Arial, sans-serif; letter-spacing: -.045em; }
+.about-skill-category h3 { margin: 0 0 14px; color: #969696; font: 400 9px/1.7 var(--mono); letter-spacing: .06em; }

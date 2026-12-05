@@ -14,7 +14,7 @@ export function Header() {
   const [open, setOpen] = useState(false)
   const location = useLocation()
   return (
-    <header className={`site-header${location.pathname === '/' ? ' site-header--home' : ''}`} onKeyDown={(event) => { if (event.key === 'Escape') setOpen(false) }}>
+    <header className={`site-header${(location.pathname === '/' || location.pathname === '/work') ? ' site-header--home' : ''}`} onKeyDown={(event) => { if (event.key === 'Escape') setOpen(false) }}>
       <Link className="wordmark" to="/" onClick={() => setOpen(false)} aria-label="Talal Halawi, home">
         TALAL HALAWI
       </Link>
