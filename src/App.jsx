@@ -113,7 +113,7 @@ function About() {
           <section className="about-skills" aria-labelledby="about-skills-heading">
             <h2 id="about-skills-heading">SKILLS</h2>
           <div className="about-skill-category"><h3>EXPERTISE</h3><p>World-building<br />3D environments &amp; CGI<br />Interactive experiences<br />Real-time technology<br />Writing &amp; storytelling<br />Graphic design<br />3D modelling<br />Animation<br />Video editing<br />Creative coding</p></div>
-          <div className="about-skill-category"><h3>PROGRAMS I USE</h3><p>Unreal Engine<br />TouchDesigner<br />Blender<br />Three.js<br />p5.js<br />Figma<br />Rhino<br />AutoCAD<br />Adobe Premiere Pro<br />Adobe After Effects<br />Ableton Live<br />Adobe Photoshop<br />Visual Studio Code<br />GitHub<br />OpenAI<br />Anthropic</p></div>
+          <div className="about-skill-category"><h3>PROGRAMS</h3><p>Unreal Engine<br />TouchDesigner<br />Blender<br />Three.js<br />p5.js<br />Figma<br />Rhino<br />AutoCAD<br />Adobe Premiere Pro<br />Adobe After Effects<br />Ableton Live<br />Adobe Photoshop<br />Visual Studio Code<br />GitHub<br />OpenAI<br />Anthropic</p></div>
           </section>
           {contact.cv && <a className="about-cv-link" href={contact.cv} download>DOWNLOAD CV</a>}
         </aside>
